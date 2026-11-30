@@ -97,7 +97,7 @@ A `request_item_change` asks to move an item to Trash, mark it expired, or delet
 
 The prompt names the project, variable names, source items, command, directory and, for an agent, its reason, never a value. A run from a terminal or an agent is asked every time, with Deny and Allow once only. Refusing it refuses the same run for a minute. Approve only a run you started or a command you understand ([THREATS](../THREATS.md) T-30, T-34, T-35).
 
-A Run or Open terminal you press in the desktop app, or Run again in its Dock or tray menu, is your answer and isn't asked, except in a protected stage; its line's method is `pressed` ([desktop guide](desktop.md#run-a-command-with-a-projects-variables)).
+The desktop app starts no run itself; its Environments screen copies the `keypaste run` line for a terminal ([desktop guide](desktop.md#run-a-program-with-a-projects-variables)).
 
 ## When you say no
 
@@ -176,7 +176,7 @@ The next record starts a new file. Check the archive with `keypaste log verify -
 |---|---|
 | `prompt` | You answered |
 | `picked` | A login filled at your pick in keypaste's list in the page |
-| `pressed` | A run you started with Run, Open terminal or Run again in the app |
+| `pressed` | A run started with the app's own Run or Open terminal, read in logs written while the app had them; the app no longer writes it |
 | `allowed` / `blocked` | Released or refused without asking by a setting or kept answer |
 | `exposure` | A listing |
 | `out-of-scope` | Out of reach or absent, one answer for both |
