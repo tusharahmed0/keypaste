@@ -4,6 +4,7 @@ What keypaste can do, on which surface, and in which version, reviewed against s
 
 - **`v0.3.0`**: Published, and installation-verified on runner images for all four targets ([RELEASE](RELEASE.md#published-releases)).
 - **1.0.0**: Implemented, in no download yet. Desktop capabilities are also in the desktop packages CI builds: a signed MSI, a signed DMG that `notarize.yml` notarizes, and an unsigned AppImage that a release publishes with its build attestation.
+- **1.0.1**: Implemented after 1.0.0, in no download yet.
 
 [SECURITY](../SECURITY.md#guarantees-and-limits) and [THREATS](../THREATS.md) own the guarantees and limits. [CHANGELOG](../CHANGELOG.md) lists each change.
 
@@ -56,6 +57,7 @@ The guides use the 1.0.0 names.
 | Runs and terminal edits asked each time | 1.0.0 | No standing answer |
 | Agent settings: each kind of value is Ask, Allow or Block, with per-agent rules; passkeys always blocked | 1.0.0 | Allow releases with nobody asked ([T-13], [T-14]) |
 | Exposure: `--expose` globs | `v0.3.0` | 1.0.0: `setup` and Connect register `--expose '**'` ([T-4]) |
+| Vault reach: `--all-vaults`, every vault of the local account read at each bridge start, Connect's default; Only these pins vaults with `--vault`; an agent's Vaults row and Change… | 1.0.1 | Reaches vaults added later; under another `KEYPASTE_HOME` or with `KEYPASTE_APPROVER`, Only these alone ([T-63]) |
 | Client setup: `keypaste setup` for Claude Code and Codex, printed configuration for Cursor and Claude Desktop | `v0.3.0` | |
 | Client setup for Gemini CLI, Devin, VS Code, Cursor and Claude Desktop; the desktop's Connect an AI tool… | 1.0.0 | On Windows, pnpm or yarn installs are refused; the macOS app opened from Finder misses Node version manager installs ([T-40]) |
 | One vault, one holder: a second desktop or `keypaste approve` is refused | 1.0.0 | `keypaste approve` has no idle lock; a KeePassXC save behind the holder stops agents until it merges ([T-29]) |
@@ -149,3 +151,4 @@ These tests run against source; `v0.3.0` passed its own release's gate. This is 
 [T-48]: ../THREATS.md#t-48--the-browser-relay-holds-released-passwords-in-plaintext-and-anything-can-start-it-or-ask-to-pair
 [T-51]: ../THREATS.md#t-51--a-notification-is-read-by-more-than-the-person
 [T-54]: ../THREATS.md#t-54--an-agent-asks-the-person-to-save-a-value
+[T-63]: ../THREATS.md#t-63--all-vaults-reaches-vaults-added-later
