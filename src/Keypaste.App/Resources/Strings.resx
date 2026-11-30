@@ -878,8 +878,8 @@
     <value>Unlock a vault to finish signing in.</value>
   </data>
   <data name="ConnectionString" xml:space="preserve"><value>Connection string</value></data>
-  <data name="PasteAConnectionStringToFillTheFields" xml:space="preserve"><value>Paste one to fill in the host, port, user, password and database.</value></data>
-  <data name="ConnectionStringNotRead" xml:space="preserve"><value>keypaste can't read that as a connection string. It is kept as pasted; fill in the fields below.</value></data>
+  <data name="PasteAConnectionStringToFillTheFields" xml:space="preserve"><value>Paste one to fill in the engine, host, port, user, password and database. keypaste keeps the fields, not the string.</value></data>
+  <data name="ConnectionStringNotRead" xml:space="preserve"><value>keypaste can't read that as a connection string, so nothing was filled in or kept. Fill in the fields below.</value></data>
   <data name="RemoveConnectionString" xml:space="preserve"><value>Remove connection string</value></data>
   <data name="StrongPassword" xml:space="preserve"><value>Strong password</value></data>
   <data name="StrongPasswordExplanation" xml:space="preserve"><value>Long and unpredictable enough to resist guessing, and no other item uses it.</value></data>
@@ -943,4 +943,22 @@
   <data name="PasteUseCapitals" xml:space="preserve"><value>use capital letters, digits and _</value></data>
   <data name="PasteReservedPrefix" xml:space="preserve"><value>KPEX_, KPXC_ and KP2A_ are KeePass's own</value></data>
   <data name="PasteStandardName" xml:space="preserve"><value>named like an item's standard field</value></data>
+  <data name="User" xml:space="preserve"><value>User</value></data>
+  <data name="Engine" xml:space="preserve"><value>Engine</value></data>
+  <data name="Expired" xml:space="preserve"><value>Expired</value></data>
+  <data name="ExpiresInOneDay" xml:space="preserve"><value>expires tomorrow</value></data>
+  <data name="ExpiresInValueDays" xml:space="preserve"><value>expires in {0} days</value></data>
+  <data name="OneUserOnThisServer" xml:space="preserve"><value>1 user on this server</value></data>
+  <data name="ValueUsersOnThisServer" xml:space="preserve"><value>{0} users on this server</value></data>
+  <data name="UpdateTheOtherUsersValue" xml:space="preserve"><value>Update the other users ({0}) to this host and port</value></data>
+  <data name="AddAnotherUser" xml:space="preserve"><value>Add another user…</value></data>
+  <data name="AddAnotherUserTip" xml:space="preserve"><value>A new Database item with this server's connection, its user and password left blank</value></data>
+  <data name="ChooseAnEngineToBuildIt" xml:space="preserve"><value>Choose an engine to build it.</value></data>
+  <data name="BuiltFromTheFields" xml:space="preserve"><value>Built from the fields above when it leaves keypaste. Remove it if you don't want it.</value></data>
+  <data name="RemoveEngine" xml:space="preserve"><value>Remove engine</value></data>
+  <data name="NeverExpires" xml:space="preserve"><value>Never</value></data>
+  <data name="ExpiresNever" xml:space="preserve"><value>Remove the expiry</value></data>
+  <data name="OpenThisUser" xml:space="preserve"><value>Open this user's item</value></data>
+  <data name="ThisItem" xml:space="preserve"><value>this item</value></data>
+  <data name="UsersOnThisServer" xml:space="preserve"><value>Users on this server</value></data>
 </root>

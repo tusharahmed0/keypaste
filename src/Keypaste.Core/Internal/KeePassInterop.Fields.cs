@@ -491,6 +491,12 @@ internal sealed partial class KeePassInterop
             RemoveTagFrom(entry, tag);
         }
 
+        if (edit.Expires is { } expires)
+        {
+            entry.Expires = expires.At is not null;
+            entry.ExpiryTime = expires.At?.UtcDateTime ?? entry.ExpiryTime;
+        }
+
         MarkEdited(entry);
         return new ItemEditResult(ItemEditOutcome.Edited, after);
     }
@@ -516,7 +522,11 @@ internal sealed partial class KeePassInterop
         StandardValues(edit).Any(pair => !string.Equals(ReadField(entry, pair.Field), pair.Value, StringComparison.Ordinal))
         || edit.Fields.Any(field => ChangesField(entry, field))
         || edit.AddedTags.Any(tag => !HasTag(entry, tag))
-        || edit.RemovedTags.Any(tag => HasTag(entry, tag));
+        || edit.RemovedTags.Any(tag => HasTag(entry, tag))
+        || (edit.Expires is { } expires && ChangesExpiry(entry, expires));
+
+    private static bool ChangesExpiry(PwEntry entry, ItemExpiry expires) =>
+        expires.At is { } at ? !entry.Expires || entry.ExpiryTime != at.UtcDateTime : entry.Expires;
 
     private static bool ChangesField(PwEntry entry, FieldEdit field)
     {
@@ -642,7 +652,11 @@ internal sealed partial class KeePassInterop
 
         return PlaceholderFields.Of(
             Read(entry, groupPath),
-            names.Where(Approval.CredentialFields.IsCustom).Select(name => new KeyValuePair<string, string>(name, ReadField(entry, name))),
+            names.Where(name => FillsPlaceholders(entry, name)).Select(name => new KeyValuePair<string, string>(name, ReadField(entry, name))),
             names);
     }
+
+    /// <summary>Whether a placeholder may fill in from this custom field: one keypaste releases, or a known plain field left unprotected.</summary>
+    private static bool FillsPlaceholders(PwEntry entry, string name) =>
+        Approval.CredentialFields.IsCustom(name) || KnownPlainFields.IsPlain(name, entry.Strings.Get(name)?.IsProtected ?? true);
 }

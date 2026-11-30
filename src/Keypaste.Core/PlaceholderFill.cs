@@ -48,7 +48,7 @@ internal sealed record PlaceholderRefusal(string Placeholder, string Ending)
 /// <param name="Refused">The first one that refuses the value wherever it would leave, or null when none does.</param>
 internal sealed record PlantedPlaceholders(IReadOnlyList<string> Fills, PlaceholderRefusal? Refused);
 
-/// <summary>What a placeholder in one item's value may fill in from: its standard fields, and its custom fields keypaste releases by name.</summary>
+/// <summary>What a placeholder in one item's value may fill in from: its standard fields, its custom fields keypaste releases by name, and its unprotected known plain fields.</summary>
 /// <remarks>Every custom field's name is kept, so a refusal can tell a field keypaste never releases from one the item lacks.</remarks>
 internal sealed class PlaceholderFields
 {
@@ -63,7 +63,10 @@ internal sealed class PlaceholderFields
 
     /// <summary>One item's fields.</summary>
     /// <param name="entry">Its standard fields.</param>
-    /// <param name="fields">Custom fields with their values; only those <see cref="CredentialFields.IsCustom"/> accepts are kept.</param>
+    /// <param name="fields">
+    /// Custom fields with their values; only those <see cref="CredentialFields.IsCustom"/> accepts are kept, and those
+    /// <see cref="KnownPlainFields"/> names, which the caller passes only while unprotected.
+    /// </param>
     /// <param name="names">The name of each of its custom fields, whatever keypaste does with it.</param>
     /// <returns>The fields.</returns>
     internal static PlaceholderFields Of(VaultEntry entry, IEnumerable<KeyValuePair<string, string>> fields, IEnumerable<string> names)
@@ -81,7 +84,7 @@ internal sealed class PlaceholderFields
             ["Notes"] = entry.Notes,
         };
 
-        foreach (var (name, value) in fields.Where(field => CredentialFields.IsCustom(field.Key)))
+        foreach (var (name, value) in fields.Where(field => CredentialFields.IsCustom(field.Key) || KnownPlainFields.IsPlain(field.Key, isProtected: false)))
         {
             values[name] = value;
         }
