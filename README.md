@@ -1,5 +1,5 @@
 <h1 align="center">
-  <picture>
+  <picture> 
     <source media="(prefers-color-scheme: dark)" srcset="assets/brand/keypaste-wordmark-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/brand/keypaste-wordmark-light.svg">
     <img alt="keypaste" src="assets/brand/keypaste-wordmark-light.svg" width="240">
